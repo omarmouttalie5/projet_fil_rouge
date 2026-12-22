@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CrowdFund | Fund projects across Morocco</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+tailwind.config={theme:{extend:{fontFamily:{sans:['Inter','system-ui','sans-serif']},colors:{card:'#111118',line:'#27273a',accent:'#5e548e',soft:'#be95c4',badge:'#c8b6ff',ink:'#f8fafc',muted:'#94a3b8'}}}}
+</script>
+<style type="text/tailwindcss">
+@layer components{
+ .glass{@apply border border-line bg-card/55 backdrop-blur-2xl shadow-[inset_0_1px_0_rgba(255,255,255,.07)];}
+ .btn{@apply inline-flex items-center justify-center rounded-lg px-5 py-2.5 text-sm font-semibold transition;}
+ .primary{@apply btn bg-accent text-ink hover:bg-soft hover:text-black;}
+ .ghost{@apply btn glass hover:border-soft;}
+ .bar{@apply h-full rounded-full bg-gradient-to-r from-accent to-badge;}
+ .wrap{@apply mx-auto max-w-6xl px-5 sm:px-8;}
+}
+:focus-visible{outline:2px solid #c8b6ff;outline-offset:3px}
+dialog::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(6px)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body class="bg-black font-sans text-ink antialiased overflow-x-hidden">
+
+<div aria-hidden="true" class="pointer-events-none fixed inset-0 bg-[radial-gradient(circle_at_80%_15%,rgba(94,84,142,.38),transparent_40%),radial-gradient(circle_at_5%_60%,rgba(190,149,196,.16),transparent_35%),radial-gradient(circle_at_70%_95%,rgba(200,182,255,.12),transparent_35%)]"></div>
+
+<header class="sticky top-3 z-30 wrap">
+ <nav class="glass flex items-center justify-between rounded-xl py-2 pl-5 pr-2" aria-label="Main">
+  <a href="#" class="flex items-center gap-2 font-bold tracking-tight"><svg class="h-7 w-7" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#5e548e"/><path d="M8 23V15M16 23V9M24 23V12" stroke="#c8b6ff" stroke-width="4" stroke-linecap="round"/></svg>CrowdFund</a>
+  <div class="hidden gap-8 text-sm text-muted md:flex">
+   <a class="hover:text-ink" href="#explore">Explore Projects</a><a class="hover:text-ink" href="#categories">Categories</a><a class="hover:text-ink" href="#how">How It Works</a>
+  </div>
+  <div class="flex items-center gap-1">
+   <button class="btn hidden text-muted hover:text-ink sm:inline-flex" data-auth="Sign in">Sign in</button>
+   <button class="primary" data-auth="Sign up">Sign up</button>
+   <button id="menuBtn" class="btn md:hidden" aria-expanded="false" aria-controls="menu">Menu</button>
+  </div>
+ </nav>
+ <div id="menu" class="glass mt-2 hidden flex-col gap-4 rounded-xl p-5 text-sm md:!hidden">
+  <a href="#explore">Explore Projects</a><a href="#categories">Categories</a><a href="#how">How It Works</a><button class="text-left" data-auth="Sign in">Sign in</button>
+ </div>
+</header>
+
+<main class="relative">
+ <section class="wrap pt-8">
+  <div class="relative isolate flex min-h-[640px] flex-col justify-end overflow-hidden rounded-[2rem] border border-line bg-gradient-to-br from-accent to-card p-5 sm:p-10">
+   <img src="https://unsplash.com/photos/vQBzESXYCnE/download?force=true&w=1800" alt="Fortified village and green valley in Morocco" class="absolute inset-0 -z-20 h-full w-full object-cover" onerror="this.remove()">
+   <div class="absolute inset-0 -z-10 bg-gradient-to-t from-black via-black/55 to-black/20"></div>
+   <div class="grid items-end gap-8 lg:grid-cols-[1.4fr_1fr]">
+    <div>
+     <p class="glass inline-flex rounded-full px-4 py-1.5 text-xs font-medium text-badge">6 sample campaigns open</p>
+     <h1 class="mt-5 text-5xl font-bold leading-none tracking-[-0.045em] sm:text-7xl">Build what matters, together</h1>
+     <p class="mt-5 max-w-lg text-lg leading-8 text-ink/85">CrowdFund connects contributors with student and community projects across Morocco.</p>
+     <div class="mt-8 flex flex-wrap gap-3"><a href="#explore" class="primary !px-7 !py-3.5">Explore projects</a><a href="#how" class="ghost !px-7 !py-3.5">See how it works</a></div>
+    </div>
+    <article class="glass rounded-2xl p-6">
+     <p class="text-sm text-badge">Featured campaign</p><h2 class="mt-1 text-2xl font-semibold tracking-tight">Solar water for Atlas schools</h2>
+     <div class="mt-5 h-1.5 rounded-full bg-white/10"><div class="bar" style="width:82%"></div></div>
+     <p class="mt-3 text-sm text-muted"><b class="text-ink">98,400 MAD</b> of 120,000 MAD, 12 days left</p>
+     <button class="primary mt-5 w-full" data-project="0">Contribute to this project</button>
+    </article>
+   </div>
+  </div>
+ </section>
+
+ <section id="explore" class="wrap scroll-mt-24 py-12">
+  <div class="flex flex-wrap items-end justify-between gap-4">
+   <div><h2 class="text-3xl font-semibold tracking-tight sm:text-4xl">Explore projects</h2><p class="mt-2 text-muted">Sample campaigns, each with rewards you can choose.</p></div>
+   <input id="search" type="search" placeholder="Search by title or city" aria-label="Search projects" class="glass w-full rounded-full px-5 py-3 text-sm sm:w-72">
+  </div>
+  <div id="categories" class="mt-8 flex scroll-mt-28 flex-wrap gap-2" role="group" aria-label="Filter by category"></div>
+  <label class="mt-5 flex items-center justify-end gap-2 text-sm text-muted">Sort by<select id="sort" class="glass rounded-lg px-3 py-2 text-ink [&>option]:bg-card"><option value="pct">Most funded</option><option value="days">Ending soon</option><option value="n">Most contributors</option></select></label>
+  <p id="count" class="mt-5 text-sm text-muted" aria-live="polite"></p>
+  <div id="grid" class="mt-4 grid gap-6 md:grid-cols-2 lg:grid-cols-3"></div>
+ </section>
+
+ <section id="how" class="wrap scroll-mt-24 py-20">
+  <h2 class="text-3xl font-semibold tracking-tight sm:text-4xl">How it works</h2>
+  <ol class="mt-8 grid gap-8 border-t border-line md:grid-cols-3">
+   <li class="pt-6"><h3 class="font-semibold text-badge">1. Pick a project</h3><p class="mt-2 text-sm leading-6 text-muted">Browse by category, read the goal and check how many days remain.</p></li>
+   <li class="pt-6"><h3 class="font-semibold text-badge">2. Choose your contribution</h3><p class="mt-2 text-sm leading-6 text-muted">Select a reward tier (Contrepartie) or give any amount as a Don.</p></li>
+   <li class="pt-6"><h3 class="font-semibold text-badge">3. Follow the progress</h3><p class="mt-2 text-sm leading-6 text-muted">Watch the total move toward the goal and wait for updates from the team.</p></li>
+  </ol>
+ </section>
+ <section class="wrap pb-20"><h2 class="text-3xl font-semibold tracking-tight">Questions before you contribute</h2><div class="mt-8 grid max-w-3xl gap-3"><details class="glass rounded-xl p-5"><summary class="cursor-pointer font-medium">What is the difference between a reward and a donation?</summary><p class="mt-3 text-sm leading-6 text-muted">A reward tier (Contrepartie) gives you something in return. A donation (Don) is support with nothing expected back.</p></details><details class="glass rounded-xl p-5"><summary class="cursor-pointer font-medium">What is the smallest contribution?</summary><p class="mt-3 text-sm leading-6 text-muted">In this mockup, the minimum is 20 MAD.</p></details><details class="glass rounded-xl p-5"><summary class="cursor-pointer font-medium">Will I be charged on this page?</summary><p class="mt-3 text-sm leading-6 text-muted">No. This is a Sprint 0 mockup, so no payment is taken.</p></details></div></section>
+</main>
+
+<footer class="border-t border-line"><div class="wrap flex flex-col gap-3 py-8 text-sm text-muted sm:flex-row sm:justify-between"><p>© 2026 CrowdFund. Projet Fil Rouge.</p><p><span class="glass rounded-full px-3 py-1 text-badge">Sprint 0</span> Static mockup with sample data. Illustrative photos from Unsplash.</p></div></footer>
+
+<dialog id="drawer" aria-labelledby="dTitle" class="glass m-0 ml-auto h-full max-h-full w-full max-w-md overflow-y-auto p-6 text-ink sm:rounded-l-xl">
+ <div class="flex items-start justify-between gap-4"><h2 id="dTitle" class="text-2xl font-semibold tracking-tight"></h2><button class="ghost" id="close">Close</button></div>
+ <p id="dMeta" class="mt-2 text-sm text-muted"></p>
+ <div class="glass mt-5 rounded-xl p-4"><p id="dSum" class="text-sm leading-6"></p><p id="dFund" class="mt-3 text-sm text-badge"></p></div>
+ <div id="tiers" class="mt-6 space-y-3"></div>
+ <label class="mt-6 block text-sm text-muted">Amount in MAD<input id="amount" type="number" min="20" step="10" class="mt-2 w-full rounded-2xl border border-line bg-black/40 px-4 py-3 text-lg text-ink"></label>
+ <button id="confirm" class="primary mt-4 w-full !py-3.5">Preview contribution</button>
+ <p id="msg" class="mt-3 text-sm text-badge" role="status"></p>
+</dialog>
+<div id="toast" role="status" class="glass fixed bottom-5 left-1/2 z-40 hidden w-max max-w-[90vw] -translate-x-1/2 rounded-full px-5 py-3 text-sm"></div>
+
+<script>
+const $=s=>document.querySelector(s), fmt=n=>n.toLocaleString('en-US');
+// title, category, city, summary, raised, goal, days, contributors, gradient
+const P=[
+['Solar water for Atlas schools','Ecology','Azilal','Solar pumps and filters to bring clean drinking water to three rural schools.',98400,120000,12,412,'from-badge to-accent'],
+['Darija sign language app','Technology','Rabat','A mobile dictionary with short videos, built with deaf learners.',64500,90000,21,238,'from-accent to-card'],
+['Mobile coding classroom','Education','Ouarzazate','A van with 15 laptops running weekend web classes for teenagers.',72000,150000,34,196,'from-soft to-accent'],
+['Murals of the old medina','Art & Culture','Salé','Local artists and residents paint the stories of their neighbourhood.',31500,45000,8,167,'from-soft to-card'],
+['Smart compost bins','Ecology','Agadir','Fill sensors that tell a cooperative when to collect market waste.',22800,80000,27,89,'from-accent to-badge'],
+['Open library for Amazigh tales','Art & Culture','Khenifra','Record, translate and publish stories told by village elders.',42200,60000,16,182,'from-badge to-card']];
+const IMG=['Zfv2cZpzZSc', 'gIyLwILVuAo', 'Y4pvI2pFkTY', 'WHOCO_w5dZA', 'C3-KXcdKPEs', '5tfETPLIjbo'];
+const T=[[50,'Thank-you','Your name on the supporters page.'],[200,'Supporter pack','Stickers, a postcard and project updates.'],[800,'Founding partner','Supporter pack plus an invitation to the launch.']];
+let cat='All';
+
+function filters(){
+ $('#categories').innerHTML=['All','Technology','Ecology','Education','Art & Culture'].map(c=>`<button data-cat="${c}" aria-pressed="${c===cat}" class="btn border ${c===cat?'border-badge bg-accent':'glass text-muted hover:border-soft hover:text-ink'}">${c}<span class="ml-2 text-xs opacity-70">${c==='All'?P.length:P.filter(p=>p[1]===c).length}</span></button>`).join('');
+}
+function cards(){
+ const q=$('#search').value.trim().toLowerCase();
+ const list=P.map((p,i)=>[p,i]).filter(([p])=>(cat==='All'||p[1]===cat)&&(p[0]+p[2]).toLowerCase().includes(q));
+ const k=$('#sort').value;list.sort(([a],[b])=>k==='days'?a[6]-b[6]:k==='n'?b[7]-a[7]:b[4]/b[5]-a[4]/a[5]);
+ $('#count').textContent=list.length?`${list.length} project${list.length>1?'s':''}`:'No projects match. Try another word or choose All.';
+ $('#grid').innerHTML=list.map(([[t,c,city,s,r,g,d,n,col],i])=>{const pc=Math.round(r/g*100);return `
+ <article class="glass flex flex-col rounded-2xl p-3 transition hover:border-soft/60">
+  <div class="relative isolate flex aspect-video items-start justify-between overflow-hidden rounded-2xl bg-gradient-to-br ${col} p-3"><img src="https://unsplash.com/photos/${IMG[i]}/download?force=true&w=900" alt="" loading="lazy" onerror="this.remove()" class="absolute inset-0 -z-10 h-full w-full object-cover"><span class="rounded-full border border-white/20 bg-black/50 px-3 py-1 text-xs font-medium text-badge backdrop-blur">${c}</span><span class="rounded-full bg-black/50 px-3 py-1 text-xs">${city}</span></div>
+  <div class="flex flex-1 flex-col p-3">
+   <h3 class="text-lg font-semibold tracking-tight">${t}</h3><p class="mt-2 flex-1 text-sm leading-6 text-muted">${s}</p>
+   <div class="mt-5 h-1.5 rounded-full bg-white/10" role="progressbar" aria-label="Funding" aria-valuenow="${pc}" aria-valuemin="0" aria-valuemax="100"><div class="bar" style="width:${pc}%"></div></div>
+   <p class="mt-3 flex justify-between text-sm tabular-nums"><b>${fmt(r)} MAD</b><span class="text-badge">${pc}%</span></p>
+   <p class="mt-1 text-xs text-muted">Goal ${fmt(g)} MAD</p>
+   <p class="mt-3 flex justify-between border-t border-line pt-3 text-xs text-muted"><span>${n} contributors</span><span>${d} days left</span></p>
+   <button class="primary mt-4" data-project="${i}" aria-label="Contribute to ${t}">Contribute</button>
+  </div></article>`}).join('');
+}
+function open_(i){
+ const p=P[i];$('#dTitle').textContent=p[0];$('#dMeta').textContent=`${p[2]}, ${p[6]} days left. Choose a reward or enter your own amount.`;
+ $('#dSum').textContent=p[3];$('#dFund').textContent=`${fmt(p[4])} MAD raised, ${fmt(p[5]-p[4])} MAD still needed`;
+ $('#tiers').innerHTML=T.map(([a,n,d])=>`<button data-tier="${a}" aria-pressed="false" class="glass w-full rounded-2xl p-4 text-left hover:border-soft aria-pressed:border-badge aria-pressed:bg-accent/40"><span class="flex justify-between font-semibold"><span>${n}</span><span class="text-badge">${a} MAD</span></span><span class="mt-1 block text-sm text-muted">${d}</span></button>`).join('');
+ $('#amount').value='';$('#msg').textContent='';$('#drawer').showModal();
+}
+const mark=v=>document.querySelectorAll('[data-tier]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tier===v));
+let timer;
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button,#menu a');if(!b)return;const d=b.dataset;
+ if(d.cat){cat=d.cat;filters();cards();$(`[data-cat="${cat}"]`).focus()}
+ if(d.project)open_(+d.project);
+ if(d.tier){$('#amount').value=d.tier;mark(d.tier);$('#msg').textContent=''}
+ if(d.auth){$('#toast').textContent=d.auth+' is not connected yet in this mockup.';$('#toast').classList.remove('hidden');clearTimeout(timer);timer=setTimeout(()=>$('#toast').classList.add('hidden'),2500)}
+ if(b.id==='menuBtn'||b.closest('#menu')){const show=b.id==='menuBtn'&&$('#menu').classList.contains('hidden');$('#menu').classList.toggle('hidden',!show);$('#menu').classList.toggle('flex',show);$('#menuBtn').setAttribute('aria-expanded',show)}
+});
+$('#amount').oninput=e=>{mark(e.target.value);$('#msg').textContent=''};
+$('#confirm').onclick=()=>{const a=+$('#amount').value;$('#msg').textContent=a>=20?`Preview: ${fmt(a)} MAD to this project. No payment was made.`:'Enter at least 20 MAD to continue.'};
+$('#close').onclick=()=>$('#drawer').close();
+$('#drawer').onclick=e=>{if(e.target===e.currentTarget){const r=e.currentTarget.getBoundingClientRect();if(e.clientX<r.left)e.currentTarget.close()}};
+$('#search').oninput=cards;$('#sort').onchange=cards;
+filters();cards();
+</script>
+</body>
+</html>

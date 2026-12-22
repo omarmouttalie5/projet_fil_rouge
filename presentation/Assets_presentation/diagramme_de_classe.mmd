@@ -1,0 +1,50 @@
+classDiagram
+    class Contributeur {
+        +int id
+        +string nom
+        +string email
+        +string motDePasseHash
+        +string role
+        +register()
+        +login()
+        +createProjet()
+        +contribute()
+    }
+
+    class CategorieDeProjet {
+        +int id
+        +string nom
+        +string slug
+        +string description
+        +getProjets()
+    }
+
+    class Projet {
+        +int id
+        +int categorieId
+        +int contributeurId
+        +string titre
+        +string resume
+        +decimal objectifMontant
+        +decimal montantCollecte
+        +string statut
+        +date dateLimite
+        +fundingProgress()
+        +isFunded()
+    }
+
+    class ContrepartieDon {
+        +int id
+        +int projetId
+        +int contributeurId
+        +string titre
+        +decimal montantMinimum
+        +int quantiteDisponible
+        +date dateContribution
+        +validateContribution()
+    }
+
+    Contributeur "1" --> "0..*" Projet : creates
+    CategorieDeProjet "1" --> "0..*" Projet : classifies
+    Projet "1" --> "0..*" ContrepartieDon : offers
+    Contributeur "1" --> "0..*" ContrepartieDon : makes

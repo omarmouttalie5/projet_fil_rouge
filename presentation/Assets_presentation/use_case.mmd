@@ -1,0 +1,42 @@
+flowchart LR
+    Visitor([Visiteur])
+    Contributor([Contributeur])
+    Creator([Porteur de projet])
+    Admin([Administrateur])
+
+    subgraph CrowdfundingApp [Application de Crowdfunding]
+        UC1([Browse Projets])
+        UC2([Filter by Categorie de projet])
+        UC3([View Projet details & Contreparties])
+        UC4([Register / Sign in])
+        UC5([Make Contrepartie / Don])
+        UC6([View donation history])
+        UC7([Create & edit Projet])
+        UC8([Manage Contrepartie tiers])
+        UC9([Manage Categorie de projet])
+        UC10([Approve / moderate Projets])
+    end
+
+    Visitor --> UC1
+    Visitor --> UC2
+    Visitor --> UC3
+    Visitor --> UC4
+
+    Contributor --> UC1
+    Contributor --> UC2
+    Contributor --> UC3
+    Contributor --> UC5
+    Contributor --> UC6
+
+    Creator --> UC4
+    Creator --> UC7
+    Creator --> UC8
+    Creator --> UC6
+
+    Admin --> UC4
+    Admin --> UC9
+    Admin --> UC10
+    Admin --> UC1
+
+    UC5 -.->|requires| UC4
+    UC7 -.->|includes| UC8
